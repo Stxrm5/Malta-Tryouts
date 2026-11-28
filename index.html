@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malta Esports Nations Cup Qualifier Tryout Tool</title>
+<meta name="description" content="A private tryout to help select Malta's League of Legends team for the Esports Nations Cup qualifiers.">
+<style>
+  :root {
+    --red: #c8102e;
+    --ink: #14161a;
+    --paper: #fafaf8;
+    --muted: #596070;
+    --rule: #d8d9de;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .page {
+    display: grid;
+    grid-template-columns: clamp(14px, 6vw, 72px) 1fr;
+    min-height: 100vh;
+  }
+  .band { background: var(--red); }
+  main {
+    max-width: 48rem;
+    padding: clamp(28px, 7vw, 80px) clamp(20px, 5vw, 56px) 56px;
+  }
+  h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2.3rem, 8vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  .tagline {
+    margin: 0 0 36px;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .lede { max-width: 38rem; margin: 0; font-size: 1.15rem; }
+  h2 {
+    margin: 56px 0 18px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+  }
+  p { max-width: 38rem; margin: 0 0 14px; }
+
+  dl.facts { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; }
+  dl.facts dt, dl.facts dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  dl.facts dt { color: var(--muted); padding-right: 16px; }
+  dl.facts dd { max-width: 30rem; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    max-width: 38rem;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--red);
+  }
+  ul.plain { margin: 0; padding-left: 1.2rem; max-width: 38rem; }
+  ul.plain li { margin-bottom: 10px; }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 38rem;
+  }
+  footer p { font-size: inherit; margin-bottom: 10px; }
+
+  @media (max-width: 560px) {
+    dl.facts { grid-template-columns: 1fr; }
+    dl.facts dt { padding: 12px 0 0; border-bottom: 0; }
+    dl.facts dd { padding-top: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="band" aria-hidden="true"></div>
+  <main>
+    <h1>Malta national team tryouts</h1>
+    <p class="tagline">League of Legends, Esports Nations Cup qualifiers</p>
+    <p class="lede">A private tryout to help pick Malta's League of Legends team for the Esports Nations Cup, a Riot-sanctioned event. Malta was selected for the 2026 qualifiers and we plan to take part again. Players face each other across many custom games so we can see how each one performs.</p>
+
+    <h2>The tryouts at a glance</h2>
+    <dl class="facts">
+      <dt>Players</dt><dd>More than 30</dd>
+      <dt>Region</dt><dd>EU West</dd>
+      <dt>Dates</dt><dd>December 2026 to February 2027</dd>
+      <dt>Format</dt><dd>A tryout across many custom games. It is not a bracketed tournament.</dd>
+      <dt>Cost</dt><dd>No entry fees. No gambling or other monetization.</dd>
+      <dt>Run by</dt><dd>Stxrm, a professional League of Legends coach with 12 years of full-time experience, volunteering time to strengthen the local community.</dd>
+    </dl>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span>Players apply through a form shared in community Discords or are contacted directly. I register the players who take part.</span></li>
+      <li><span>For each game I generate one tournament code and give it to the players in that game.</span></li>
+      <li><span>Players join the lobby with the code and play a pre-assigned draft.</span></li>
+      <li><span>After the game I pull the match results and timeline by that code into a private spreadsheet.</span></li>
+      <li><span>I use the stats alongside game review and coaching assessment to help choose the team.</span></li>
+    </ol>
+
+    <h2>Why Tournament API access</h2>
+    <p>Tournament codes put every game in a standardised lobby. Retrieving the completed match data by code means every player is judged on the same accurate stats, without anyone typing scores in by hand. The same format was used at the SIDO Combine partnered with Team Liquid (Path to Pro), where I was a coach helping players. I was not an organiser of that event.</p>
+
+    <h2>Player data</h2>
+    <ul class="plain">
+      <li>Only Riot match data from tryout games is used.</li>
+      <li>The stats are one input to help pick the team, alongside game review and coaching assessment.</li>
+      <li>With each player's consent, given before they take part, results and feedback are shared with the other participants at the end of the tryouts, in a participants-only Discord server, so everyone can compare and improve.</li>
+      <li>Nothing is displayed publicly.</li>
+    </ul>
+
+    <footer>
+      <p>Confirmation of Malta's 2026 qualifier selection is available on request.</p>
+      <p>Malta Esports Nations Cup Qualifier Tryout Tool is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
